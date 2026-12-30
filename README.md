@@ -67,7 +67,7 @@ python -m scripts.evaluate --config configs/ntu120_110_10.yaml
 python -m scripts.evaluate --config configs/ntu120_96_24.yaml
 ```
 
-Each command sweeps `(α_s, β)` per `_runtime.py` and reports the best ZSL Top-1.
+Each command evaluates once with fixed `K = 8`, `α_s = 5.0`, and `β = 3.0` and reports ZSL Top-1.
 
 ## Re-extracting Features (optional)
 
@@ -79,7 +79,7 @@ git clone https://github.com/YujieOuO/SMIE external/SMIE
 python -m scripts.extract_features --config configs/ntu60_55_5.yaml
 ```
 
-The default workflow uses the bundled `encoder_outputs.pt` to avoid re-running the ST-GCN encoder for every grid search.
+The default workflow uses the bundled `encoder_outputs.pt` to avoid re-running the ST-GCN encoder.
 
 ## Method (Eq. references to the paper)
 

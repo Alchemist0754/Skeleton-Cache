@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import itertools
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -106,19 +105,14 @@ def evaluate(config_path: Path, *, verbose: bool = True) -> dict[str, float]:
     descs = compute_structured_descriptors(features, KINECT_V2_25)
     logits = base_logits
 
-    best_correct = -1
-    grid = spec.grid
-    for alpha_s, beta in itertools.product(grid.alpha_s, grid.beta):
-        correct = _cache_pass(descs, logits, labels, prior, prior.num_classes,
-                              alpha_s, beta, grid.K)
-        if correct > best_correct:
-            best_correct = correct
+    correct = _cache_pass(descs, logits, labels, prior, prior.num_classes,
+                          spec.alpha_s, spec.beta, spec.K)
 
     metrics = {
         "split": cfg.name,
         "num_samples": float(n),
         "top1_baseline": 100.0 * correct_base / n,
-        "top1_zsl": 100.0 * best_correct / n,
+        "top1_zsl": 100.0 * correct / n,
     }
     if verbose:
         print(f"[{cfg.name}] baseline={metrics['top1_baseline']:.2f}  "
